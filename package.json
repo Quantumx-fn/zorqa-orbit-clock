@@ -1,0 +1,39 @@
+{
+  "name": "zorqa-orbit-clock",
+  "version": "0.1.0",
+  "description": "Orbit Clock by Zorqa. Every active satellite, and how many will still be flying when today's encryption is retired.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/flatten-prefetch.mjs",
+    "serve": "npx --yes serve out",
+    "data": "npm run data:fetch && npm run data:build",
+    "data:fetch": "tsx scripts/fetch-gp.ts && tsx scripts/fetch-catalogs.ts && tsx scripts/fetch-launches.ts",
+    "data:build": "tsx scripts/build-catalog.ts && tsx scripts/build-counter.ts && tsx scripts/build-timeline.ts && tsx scripts/fetch-ground.ts && tsx scripts/build-meta.ts",
+    "data:timeline": "tsx scripts/build-timeline.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "js-yaml": "^5.6.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "satellite.js": "^6.0.2",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

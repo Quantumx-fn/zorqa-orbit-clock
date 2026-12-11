@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Raw source downloads and fetch state, kept in the GitHub Actions cache instead of git
+data/cache/
+
+# Generated site data. Rebuilt by the scheduled workflow. Daily counter history is kept.
+public/data/*.json
+
+.env*
+.DS_Store
+Thumbs.db
+
+# Agent files written by next dev
+AGENTS.md
+CLAUDE.md

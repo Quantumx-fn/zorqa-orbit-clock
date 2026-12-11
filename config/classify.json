@@ -1,0 +1,53 @@
+{
+  "note": "Constellation patterns are matched against the CelesTrak object name (case insensitive). Purpose comes from the GCAT payload category.",
+  "constellations": [
+    { "name": "Starlink", "pattern": "^STARLINK" },
+    { "name": "OneWeb", "pattern": "^ONEWEB" },
+    { "name": "Kuiper", "pattern": "^KUIPER" },
+    { "name": "Qianfan", "pattern": "^(QIANFAN|G60)" },
+    { "name": "Guowang", "pattern": "^(GUOWANG|SATNET)" },
+    { "name": "Iridium", "pattern": "^IRIDIUM" },
+    { "name": "Globalstar", "pattern": "^GLOBALSTAR" },
+    { "name": "Orbcomm", "pattern": "^ORBCOMM" },
+    { "name": "Planet", "pattern": "^(FLOCK|DOVE|SKYSAT|PELICAN|TANAGER)" },
+    { "name": "Spire", "pattern": "^LEMUR" },
+    { "name": "GPS", "pattern": "^(GPS|NAVSTAR)" },
+    { "name": "Galileo", "pattern": "^(GSAT0|GALILEO)" },
+    { "name": "GLONASS", "pattern": "GLONASS" },
+    { "name": "BeiDou", "pattern": "^BEIDOU" },
+    { "name": "O3b", "pattern": "^O3B" }
+  ],
+  "purposeByCategory": {
+    "COM": "communications",
+    "NAV": "navigation",
+    "IMG": "earth-observation",
+    "IMG-R": "earth-observation",
+    "EOSCI": "earth-observation",
+    "MET": "weather",
+    "MET-RO": "weather",
+    "COM/MET-RO": "communications",
+    "NAV/COM": "navigation",
+    "SCI": "science",
+    "AST": "science",
+    "GEOD": "science",
+    "MGRAV": "science",
+    "BIO": "science",
+    "TECH": "technology",
+    "CAL": "technology",
+    "SIG": "signals",
+    "EW": "signals",
+    "SS": "space-station",
+    "PLAN": "science"
+  },
+  "purposeLabels": {
+    "communications": "Communications",
+    "navigation": "Navigation",
+    "earth-observation": "Earth observation",
+    "weather": "Weather",
+    "science": "Science",
+    "technology": "Technology demonstration",
+    "signals": "Signals and early warning",
+    "space-station": "Space station",
+    "other": "Other"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "note": "Class defaults are Orbit Clock assumptions, published on the Method page and open to correction. Rules are checked in order and the first match wins.",
+  "range": { "low": 0.75, "high": 1.5 },
+  "pastDesignLife": { "midYears": 2, "highYears": 5 },
+  "decayCaps": [
+    { "perigeeBelowKm": 350, "years": 1 },
+    { "perigeeBelowKm": 450, "years": 3 },
+    { "perigeeBelowKm": 550, "years": 10 }
+  ],
+  "classes": [
+    {
+      "id": "leo-broadband",
+      "label": "LEO broadband constellation",
+      "years": 5,
+      "match": { "constellation": ["Starlink", "OneWeb", "Kuiper", "Qianfan", "Guowang"] }
+    },
+    {
+      "id": "cubesat",
+      "label": "CubeSat or very small satellite (under 20 kg)",
+      "years": 2,
+      "match": { "massMaxKg": 20 }
+    },
+    {
+      "id": "leo-eo-small",
+      "label": "LEO Earth observation, under 200 kg",
+      "years": 4,
+      "match": { "orbit": ["LEO"], "purpose": ["earth-observation"], "massMaxKg": 200 }
+    },
+    {
+      "id": "leo-eo-large",
+      "label": "LEO Earth observation, 200 kg and over",
+      "years": 7,
+      "match": { "orbit": ["LEO"], "purpose": ["earth-observation"] }
+    },
+    {
+      "id": "leo-comms-legacy",
+      "label": "LEO communications (Iridium, Globalstar, Orbcomm)",
+      "years": 12,
+      "match": { "constellation": ["Iridium", "Globalstar", "Orbcomm"] }
+    },
+    {
+      "id": "leo-comms-other",
+      "label": "LEO communications, other",
+      "years": 7,
+      "match": { "orbit": ["LEO"], "purpose": ["communications"] }
+    },
+    {
+      "id": "meo-navigation",
+      "label": "MEO navigation (GPS, Galileo, GLONASS, BeiDou)",
+      "years": 12,
+      "match": { "orbit": ["MEO"], "purpose": ["navigation"] }
+    },
+    {
+      "id": "meo-other",
+      "label": "MEO, other",
+      "years": 12,
+      "match": { "orbit": ["MEO"] }
+    },
+    {
+      "id": "geo-comms",
+      "label": "GEO communications",
+      "years": 15,
+      "match": { "orbit": ["GEO"], "purpose": ["communications"] }
+    },
+    {
+      "id": "geo-other",
+      "label": "GEO weather and other",
+      "years": 12,
+      "match": { "orbit": ["GEO"] }
+    },
+    {
+      "id": "science-tech",
+      "label": "Science or technology demonstration",
+      "years": 5,
+      "match": { "purpose": ["science", "technology"] }
+    },
+    {
+      "id": "unknown",
+      "label": "Everything else",
+      "years": 7,
+      "match": {}
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "year": 2030,
+    "label": "2030",
+    "short": "NIST begins retiring today's algorithms",
+    "why": "NIST's transition guidance points to deprecating today's quantum vulnerable public key algorithms after 2030.",
+    "source": "https://csrc.nist.gov/pubs/ir/8547/final"
+  },
+  {
+    "year": 2035,
+    "label": "2035",
+    "short": "US, UK and EU deadlines",
+    "why": "The US, the UK and the EU all aim to complete the move away from today's public key encryption by 2035.",
+    "source": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+  },
+  {
+    "year": 2040,
+    "label": "2040",
+    "short": "A conservative horizon",
+    "why": "A later horizon for readers who expect large quantum computers to take longer to arrive.",
+    "source": ""
+  }
+]

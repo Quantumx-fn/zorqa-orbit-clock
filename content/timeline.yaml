@@ -1,0 +1,193 @@
+# Orbit Clock timeline. Curated by the Zorqa team, reviewed weekly.
+# category  standards | policy | missions | research | industry
+# status    confirmed (happened, primary or reliable source) | planned (official future date) | reported (announced or reported, not independently verified)
+# Keep summaries calm and factual. No dashes or colons in sentences.
+
+- date: "2015-11"
+  category: research
+  status: confirmed
+  title: Mosca asks whether we will be ready
+  summary: Michele Mosca sets out the widely used test for quantum risk, comparing how long data must stay secure and how long migration takes with the time until a large quantum computer exists.
+  source: https://eprint.iacr.org/2015/1075
+
+- date: "2016-08-16"
+  category: missions
+  status: confirmed
+  title: Micius, the first quantum science satellite, launches
+  summary: China launches the Quantum Experiments at Space Scale mission, known as Micius.
+  source: https://en.wikipedia.org/wiki/Quantum_Experiments_at_Space_Scale
+
+- date: "2016-12"
+  category: standards
+  status: confirmed
+  title: NIST opens its post quantum cryptography competition
+  summary: NIST calls for proposals for quantum resistant public key algorithms, starting a multi year public evaluation.
+  source: https://csrc.nist.gov/projects/post-quantum-cryptography
+
+- date: "2017-08"
+  category: missions
+  status: confirmed
+  title: Quantum keys sent from orbit to the ground
+  summary: The Micius team reports satellite to ground quantum key distribution in Nature.
+  source: https://www.nature.com/articles/nature23655
+
+- date: "2020-10"
+  category: standards
+  status: confirmed
+  title: NIST SP 800-208 on stateful hash based signatures
+  summary: NIST approves LMS and XMSS, hash based signature schemes well suited to signing software and firmware.
+  source: https://csrc.nist.gov/pubs/sp/800/208/final
+
+- date: "2022-07-05"
+  category: standards
+  status: confirmed
+  title: NIST picks its first quantum resistant algorithms
+  summary: NIST selects CRYSTALS-Kyber, CRYSTALS-Dilithium, FALCON and SPHINCS+ for standardisation.
+  source: https://www.nist.gov/news-events/news/2022/07/nist-announces-first-four-quantum-resistant-cryptographic-algorithms
+
+- date: "2022-09-07"
+  category: policy
+  status: confirmed
+  title: NSA announces CNSA 2.0
+  summary: The NSA sets quantum resistant algorithm requirements and transition dates for US national security systems, preferring LMS or XMSS for software and firmware signing.
+  source: https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF
+
+- date: "2024-08-13"
+  category: standards
+  status: confirmed
+  title: First post quantum standards published
+  summary: NIST approves FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA).
+  source: https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved
+
+- date: "2024-11"
+  category: standards
+  status: confirmed
+  title: NIST drafts its transition timeline
+  summary: The initial public draft of NIST IR 8547 proposes deprecating quantum vulnerable public key algorithms after 2030 and disallowing them after 2035.
+  source: https://csrc.nist.gov/pubs/ir/8547/ipd
+
+- date: "2025-03-11"
+  category: standards
+  status: confirmed
+  title: HQC selected as a backup for key establishment
+  summary: NIST chooses HQC, based on different mathematics from ML-KEM, as an additional algorithm.
+  source: https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption
+
+- date: "2025-03-20"
+  category: policy
+  status: confirmed
+  title: UK NCSC publishes migration timelines
+  summary: The NCSC sets milestones for 2028, 2031 and 2035 for organisations moving to post quantum cryptography.
+  source: https://www.ncsc.gov.uk/guidance/pqc-migration-timelines
+
+- date: "2025-05"
+  category: research
+  status: confirmed
+  title: RSA 2048 estimate drops below a million qubits
+  summary: Craig Gidney estimates RSA 2048 could be factored with fewer than one million noisy qubits in under a week.
+  source: https://arxiv.org/abs/2505.15917
+
+- date: "2025-06-23"
+  category: policy
+  status: confirmed
+  title: EU coordinated roadmap for post quantum cryptography
+  summary: EU member states agree a roadmap to start the transition by the end of 2026, protect high risk use cases by 2030 and move as many systems as feasible by 2035.
+  source: https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography
+
+- date: "2025"
+  category: industry
+  status: reported
+  title: ESA work on end to end quantum safe satellite links
+  summary: An ESA backed project describes space and ground components with post quantum cryptography in the onboard computer and a hybrid ML-KEM and ML-DSA design.
+  source: https://security4space.esa.int/2025/papers/15/
+
+- date: "2026-08"
+  category: industry
+  status: reported
+  title: Post quantum secured link between the ISS and Earth
+  summary: IBM and Voyager Technologies describe a post quantum secured communication link between the International Space Station and Earth.
+  source: https://www.ibm.com/think/perspectives/quantum-safe-in-space
+
+- date: "2026-10-27"
+  category: standards
+  status: confirmed
+  title: NIST IR 8547 finalised
+  summary: NIST publishes the final version of its guidance on transitioning to post quantum cryptography standards.
+  source: https://csrc.nist.gov/pubs/ir/8547/final
+
+- date: "2026-11-23"
+  category: research
+  status: reported
+  title: IBM reports a computation on 70 logical qubits
+  summary: IBM describes a roughly 15 minute computation on error protected logical qubits that it says is beyond practical classical reach.
+  source: https://www.sciencedaily.com/releases/2026/11/261123231244.htm
+
+- date: "2026-11-30"
+  category: research
+  status: reported
+  title: New quantum research on lattice problems
+  summary: Research from AI labs describes a new quantum approach to the lattice problems behind ML-KEM and ML-DSA. Reviewers assess the practical impact as currently small.
+  source: https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html
+
+- date: "2026-12-02"
+  category: policy
+  status: confirmed
+  title: US agencies call for faster migration
+  summary: The NSA, CISA and the Office of the National Cyber Director ask national security systems to accelerate their move to post quantum cryptography, while saying recent advances do not present an immediate and widespread threat.
+  source: https://cyberscoop.com/nsa-post-quantum-cryptography-advisory/
+
+- date: "2026-12"
+  category: policy
+  status: planned
+  title: EU member states begin the transition
+  summary: The EU roadmap asks member states to have started their transition by the end of 2026.
+  source: https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography
+
+- date: "2027-01-01"
+  category: policy
+  status: planned
+  title: CNSA 2.0 applies to new national security purchases
+  summary: New acquisitions for US national security systems must use quantum resistant algorithms.
+  source: https://cyberscoop.com/nsa-post-quantum-cryptography-advisory/
+
+- date: "2027"
+  category: missions
+  status: planned
+  title: Eagle 1 quantum key distribution satellite
+  summary: ESA and SES plan to launch Eagle 1, Europe's first space based quantum key distribution system, in late 2027.
+  source: https://www.esa.int/Applications/Connectivity_and_Secure_Communications/EAGLE-1
+
+- date: "2028"
+  category: policy
+  status: planned
+  title: UK discovery and planning milestone
+  summary: The NCSC expects organisations to have defined migration goals and completed discovery by 2028.
+  source: https://www.ncsc.gov.uk/guidance/pqc-migration-timelines
+
+- date: "2030"
+  category: policy
+  status: planned
+  title: EU high risk use cases protected
+  summary: The EU roadmap targets post quantum protection for high risk use cases by the end of 2030.
+  source: https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography
+
+- date: "2031"
+  category: policy
+  status: planned
+  title: UK priority migration milestone
+  summary: The NCSC expects the highest priority migration activities to be complete by 2031.
+  source: https://www.ncsc.gov.uk/guidance/pqc-migration-timelines
+
+- date: "2035"
+  category: policy
+  status: planned
+  title: UK full migration
+  summary: The NCSC expects migration of all systems, services and products to post quantum cryptography by 2035.
+  source: https://www.ncsc.gov.uk/guidance/pqc-migration-timelines
+
+- date: "2035"
+  category: policy
+  status: planned
+  title: EU transition as far as feasible
+  summary: The EU roadmap aims to move as many systems as feasible to post quantum cryptography by 2035.
+  source: https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography

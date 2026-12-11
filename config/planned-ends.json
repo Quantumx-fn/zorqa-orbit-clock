@@ -1,0 +1,10 @@
+{
+  "25544": {
+    "name": "International Space Station",
+    "low": 2030.75,
+    "mid": 2030.95,
+    "high": 2031.1,
+    "basis": "NASA plans to operate the station through at least 30 September 2030 and then guide it into a remote ocean area with the US Deorbit Vehicle. Reentry is expected no earlier than late 2030.",
+    "source": "https://www.nasa.gov/news-release/nasa-selects-international-space-station-us-deorbit-vehicle/"
+  }
+}
