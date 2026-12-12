@@ -8,7 +8,8 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  # write is used once a day to commit that day's counter snapshot
+  contents: write
   pages: write
   id-token: write
 
@@ -67,6 +68,26 @@ jobs:
 
       - name: Build site
         run: npm run build
+
+      # Once a day, keep that day's counter snapshot in git. The push also makes Netlify rebuild orbit.zorqa.space
+      # with fresh data, so the live site refreshes daily even before the Netlify secrets are added.
+      # Pushes made with GITHUB_TOKEN do not start this workflow again.
+      - name: Commit the daily snapshot
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          day=$(date -u +%F)
+          f="public/data/history/$day.json"
+          if [ ! -f "$f" ] || git ls-files --error-unmatch "$f" >/dev/null 2>&1; then
+            echo "Nothing to commit, the snapshot for $day is missing or already in git"
+            exit 0
+          fi
+          git config user.name "Zorqa Team"
+          git config user.email "hi@zorqa.space"
+          git add public/data/history
+          git commit -m "Daily satellite snapshot $day"
+          git pull --rebase origin main
+          git push origin HEAD:main
 
       - name: Deploy to Netlify
         if: env.HAS_NETLIFY == 'true'

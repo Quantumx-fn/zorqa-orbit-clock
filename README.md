@@ -41,7 +41,8 @@ orbit.zorqa.space is served by Netlify. `netlify.toml` makes Netlify run `npm ru
 because every page reads the generated files in `public/data/` at build time. `npm run build` now stops with a
 clear message if that data is missing, so a site full of zeros is never published.
 
-For hourly fresh data on Netlify, add two repository secrets, `NETLIFY_AUTH_TOKEN` (a Netlify personal access
+The hourly workflow commits one counter snapshot a day to `public/data/history/`. That push makes Netlify rebuild,
+so the live site gets fresh data every day with no extra setup. For hourly fresh data on Netlify, add two repository secrets, `NETLIFY_AUTH_TOKEN` (a Netlify personal access
 token) and `NETLIFY_SITE_ID` (Site configuration, Site ID). The scheduled workflow then deploys each hourly build
 straight to Netlify. Without them it still deploys to GitHub Pages as before.
 

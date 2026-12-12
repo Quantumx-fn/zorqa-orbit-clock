@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { asset } from "@/lib/format";
 import { fromCompact } from "@/lib/compact";
 import { band } from "@/lib/counter";
+import { SAT_ICONS, iconFor, iconIndex, type SatIcon } from "@/lib/icons";
 import type { CompactTable, Satellite } from "@/lib/types";
 
 /** Validated for the navy surface with the dataviz palette checker: before, near, beyond. */
@@ -42,21 +43,44 @@ interface Live {
 const VERT = `
 attribute vec3 aColor;
 attribute float aSize;
+attribute float aIcon;
 uniform float uScale;
+uniform float uCap;
 varying vec3 vColor;
+varying float vIcon;
+varying float vPx;
 void main() {
   vColor = aColor;
+  vIcon = aIcon;
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
-  // Cap growth so a satellite passing close to the camera stays a dot
-  gl_PointSize = min(aSize * uScale * (3.2 / -mv.z), aSize * uScale * 1.8);
+  // Grows as the camera comes closer, up to uCap times the base size. uCap stays small when zoomed out,
+  // so a satellite passing close to the camera stays a dot, and rises as you zoom in so dots become pictures.
+  float px = min(aSize * uScale * (3.2 / -mv.z), aSize * uScale * uCap);
+  gl_PointSize = px;
+  vPx = px / uScale;
   gl_Position = projectionMatrix * mv;
 }`;
 
+/** Cells per side in the sprite atlas. */
+const GRID = 4;
+const CELL = 128;
+
 const FRAG = `
+uniform sampler2D uAtlas;
+uniform float uAtlasReady;
 varying vec3 vColor;
+varying float vIcon;
+varying float vPx;
+const float GRID = ${GRID.toFixed(1)};
 void main() {
-  vec2 c = gl_PointCoord - 0.5;
-  if (dot(c, c) > 0.25) discard;
+  vec2 p = gl_PointCoord;
+  vec2 c = p - 0.5;
+  float dotA = dot(c, c) > 0.25 ? 0.0 : 1.0;
+  // Each satellite is drawn as the picture of its type. Only very small points fall back to a round dot.
+  vec2 cell = vec2(mod(vIcon, GRID), floor(vIcon / GRID));
+  float iconA = texture2D(uAtlas, vec2((cell.x + p.x) / GRID, 1.0 - (cell.y + p.y) / GRID)).a;
+  float k = uAtlasReady * smoothstep(3.5, 5.5, vPx);
+  if (mix(dotA, iconA, k) < 0.45) discard;
   gl_FragColor = vec4(vColor, 1.0);
 }`;
 
@@ -71,7 +95,7 @@ export function Globe({ sats, visible, scenarioYear, selectedId, onSelect, onSta
   const flyTo = useRef<((id: number) => void) | null>(null);
   const setTrack = useRef<((buf: Float32Array | null) => void) | null>(null);
   const [liveReady, setLiveReady] = useState(0);
-  const [tip, setTip] = useState<{ x: number; y: number; text: string } | null>(null);
+  const [tip, setTip] = useState<{ x: number; y: number; text: string; icon: SatIcon } | null>(null);
 
   // Scene, camera, Earth, controls, worker. Runs once per catalogue.
   useEffect(() => {
@@ -129,10 +153,42 @@ export function Globe({ sats, visible, scenarioYear, selectedId, onSelect, onSta
     );
     scene.add(halo);
 
+    // Sprite atlas of the satellite pictures in public/sats, one cell per icon in SAT_ICONS order.
+    const atlasCanvas = document.createElement("canvas");
+    atlasCanvas.width = atlasCanvas.height = GRID * CELL;
+    const atlas = new THREE.CanvasTexture(atlasCanvas);
+    atlas.minFilter = THREE.LinearMipmapLinearFilter;
+    atlas.anisotropy = 4;
+
     const material = new THREE.ShaderMaterial({
       vertexShader: VERT,
       fragmentShader: FRAG,
-      uniforms: { uScale: { value: renderer.getPixelRatio() } },
+      uniforms: {
+        uScale: { value: renderer.getPixelRatio() },
+        uCap: { value: 1.8 },
+        uAtlas: { value: atlas },
+        uAtlasReady: { value: 0 },
+      },
+    });
+
+    const ctx = atlasCanvas.getContext("2d");
+    Promise.all(
+      SAT_ICONS.map(
+        (name, i) =>
+          new Promise<void>((done) => {
+            const img = new Image();
+            img.onload = () => {
+              ctx?.drawImage(img, (i % GRID) * CELL + 8, Math.floor(i / GRID) * CELL + 8, CELL - 16, CELL - 16);
+              done();
+            };
+            img.onerror = () => done();
+            img.src = asset(`/sats/${name}.svg`);
+          }),
+      ),
+    ).then(() => {
+      if (disposed || !ctx) return;
+      atlas.needsUpdate = true;
+      material.uniforms.uAtlasReady.value = 1;
     });
 
     // Orbit path of the selected satellite
@@ -201,6 +257,9 @@ export function Globe({ sats, visible, scenarioYear, selectedId, onSelect, onSta
         if (t >= 1) fly = null;
       }
       controls.update();
+      // Zoomed out the cap stays at 1.8. Zooming in towards the Earth lifts it to 3.4 so the pictures grow.
+      const zoomIn = 1 - THREE.MathUtils.smoothstep(camera.position.length(), 1.5, 3.2);
+      material.uniforms.uCap.value = 1.8 + 1.6 * zoomIn;
       renderer.render(scene, camera);
       raf = requestAnimationFrame(loop);
     };
@@ -250,7 +309,7 @@ export function Globe({ sats, visible, scenarioYear, selectedId, onSelect, onSta
         const s = sats[L.satIndex[i]];
         const r = el.getBoundingClientRect();
         renderer.domElement.style.cursor = "pointer";
-        setTip({ x: e.clientX - r.left, y: e.clientY - r.top, text: s ? s.name : String(L.ids[i]) });
+        setTip({ x: e.clientX - r.left, y: e.clientY - r.top, text: s ? s.name : String(L.ids[i]), icon: s ? iconFor(s) : "generic" });
       });
     };
     const onLeave = () => setTip(null);
@@ -275,6 +334,16 @@ export function Globe({ sats, visible, scenarioYear, selectedId, onSelect, onSta
         geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
         geo.setAttribute("aColor", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
         geo.setAttribute("aSize", new THREE.BufferAttribute(new Float32Array(n), 1));
+        geo.setAttribute(
+          "aIcon",
+          new THREE.BufferAttribute(
+            Float32Array.from(ids, (id) => {
+              const si = index.get(id);
+              return si === undefined ? 0 : iconIndex(iconFor(sats[si]));
+            }),
+            1,
+          ),
+        );
         geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 20);
         const points = new THREE.Points(geo, material);
         scene.add(points);
@@ -333,6 +402,7 @@ export function Globe({ sats, visible, scenarioYear, selectedId, onSelect, onSta
       setTrack.current = null;
       trackGeo.dispose();
       material.dispose();
+      atlas.dispose();
       tex.dispose();
       renderer.dispose();
       renderer.domElement.remove();
@@ -377,7 +447,8 @@ export function Globe({ sats, visible, scenarioYear, selectedId, onSelect, onSta
       const c = s.id === selectedId ? SELECTED : palette[b];
       colors.setXYZ(i, c.r, c.g, c.b);
       // Size is a second cue next to colour: satellites still flying in the chosen year are drawn larger.
-      sizes.setX(i, s.id === selectedId ? 10 : b === "beyond" ? 4.2 : b === "near" ? 3.4 : 2.6);
+      // The point is a whole picture cell, so these are larger than a plain dot would need.
+      sizes.setX(i, s.id === selectedId ? 22 : b === "beyond" ? 11 : b === "near" ? 8.5 : 6.5);
     }
     colors.needsUpdate = true;
     sizes.needsUpdate = true;
@@ -387,9 +458,16 @@ export function Globe({ sats, visible, scenarioYear, selectedId, onSelect, onSta
     <div ref={host} className="globe-canvas">
       {tip ? (
         <div className="hover-tip" style={{ left: tip.x, top: tip.y }} aria-hidden="true">
+          <span className="sat-icon" style={satIconStyle(tip.icon)} />
           {tip.text}
         </div>
       ) : null}
     </div>
   );
+}
+
+/** Inline style that paints a satellite picture in the current text colour. */
+export function satIconStyle(icon: SatIcon): CSSProperties {
+  const url = `url(${asset(`/sats/${icon}.svg`)})`;
+  return { WebkitMaskImage: url, maskImage: url };
 }

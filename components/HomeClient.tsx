@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Globe, BAND_COLORS, type LiveReading } from "./Globe";
+import { Globe, BAND_COLORS, satIconStyle, type LiveReading } from "./Globe";
+import { ICON_LABELS, iconFor } from "@/lib/icons";
 import { YearBar } from "./YearBar";
 import { ShareButton } from "./ShareButton";
 import { BrandMark, NAV } from "./SiteHeader";
@@ -317,6 +318,10 @@ export function HomeClient({ counter, scenarios, classLabels, purposeLabels, thi
               </button>
             </div>
           </header>
+          <div className="detail-kind">
+            <span className="sat-icon large" style={satIconStyle(iconFor(selected))} aria-hidden="true" />
+            <span className="muted small">{ICON_LABELS[iconFor(selected)]}</span>
+          </div>
 
           <div className="gauges" aria-live="off">
             <div>
@@ -428,15 +433,15 @@ export function HomeClient({ counter, scenarios, classLabels, purposeLabels, thi
           <div className="deck-foot">
             <ul className="legend" aria-label="Globe colours">
               <li>
-                <span className="swatch" style={{ width: 11, height: 11, background: BAND_COLORS.beyond }} />
+                <span className="sat-icon key" style={{ ...satIconStyle("generic"), width: 26, height: 26, color: BAND_COLORS.beyond }} />
                 Still flying in {year}
               </li>
               <li>
-                <span className="swatch" style={{ width: 9, height: 9, background: BAND_COLORS.near }} />
+                <span className="sat-icon key" style={{ ...satIconStyle("generic"), width: 22, height: 22, color: BAND_COLORS.near }} />
                 Retires in the 5 years before
               </li>
               <li>
-                <span className="swatch" style={{ width: 7, height: 7, background: BAND_COLORS.before }} />
+                <span className="sat-icon key" style={{ ...satIconStyle("generic"), width: 18, height: 18, color: BAND_COLORS.before }} />
                 Retires earlier
               </li>
             </ul>
