@@ -4,7 +4,7 @@
   "description": "Orbit Clock by Zorqa. Every active satellite, and how many will still be flying when today's encryption is retired.",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/flatten-prefetch.mjs",
+    "build": "node scripts/check-data.mjs && next build && node scripts/flatten-prefetch.mjs",
     "serve": "npx --yes serve out",
     "data": "npm run data:fetch && npm run data:build",
     "data:fetch": "tsx scripts/fetch-gp.ts && tsx scripts/fetch-catalogs.ts && tsx scripts/fetch-launches.ts",

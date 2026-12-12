@@ -1,5 +1,6 @@
 /**
  * SatNOGS open ground station network: online stations and the latest good observations.
+ * The station status filter is lower case (status=online). "Online" is rejected with HTTP 400.
  * Data is CC BY-SA 4.0. We only republish what SatNOGS already shows publicly.
  * If SatNOGS cannot be reached, the previous file is kept and the page says live data is unavailable.
  */
@@ -28,13 +29,14 @@ async function main() {
 
   try {
     const [st, ob] = await Promise.all([
-      fetchText(`${NETWORK}/api/stations/?format=json&status=Online`, 240_000),
+      fetchText(`${NETWORK}/api/stations/?format=json&status=online`, 240_000),
       fetchText(`${NETWORK}/api/observations/?format=json&status=good`, 120_000),
     ]);
     if (st.status !== 200 || ob.status !== 200) throw new Error(`HTTP ${st.status} and ${ob.status}`);
 
     const stationsRaw = JSON.parse(st.text) as Raw[];
     const stations: GroundStation[] = stationsRaw
+      .filter((r) => !r.status || r.status === "Online")
       .map((r) => ({
         id: n(r.id) ?? 0,
         name: s(r.name),

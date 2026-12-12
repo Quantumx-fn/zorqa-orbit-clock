@@ -23,6 +23,10 @@ jobs:
     # The last good site stays live until the next run succeeds.
     continue-on-error: true
     timeout-minutes: 30
+    env:
+      # orbit.zorqa.space is served by Netlify. When NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID are set as repository
+      # secrets, every hourly build is also deployed there, so the live site gets fresh data without Netlify build minutes.
+      HAS_NETLIFY: ${{ secrets.NETLIFY_AUTH_TOKEN != '' && secrets.NETLIFY_SITE_ID != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -63,6 +67,13 @@ jobs:
 
       - name: Build site
         run: npm run build
+
+      - name: Deploy to Netlify
+        if: env.HAS_NETLIFY == 'true'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: npx --yes netlify-cli deploy --prod --no-build --dir out --message "Data update ${{ github.run_id }}"
 
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -35,6 +35,16 @@ components/             globe (three.js + satellite.js 6 in a Web Worker), year 
 app/                    pages
 ```
 
+## Hosting
+
+orbit.zorqa.space is served by Netlify. `netlify.toml` makes Netlify run `npm run data` before `npm run build`,
+because every page reads the generated files in `public/data/` at build time. `npm run build` now stops with a
+clear message if that data is missing, so a site full of zeros is never published.
+
+For hourly fresh data on Netlify, add two repository secrets, `NETLIFY_AUTH_TOKEN` (a Netlify personal access
+token) and `NETLIFY_SITE_ID` (Site configuration, Site ID). The scheduled workflow then deploys each hourly build
+straight to Netlify. Without them it still deploys to GitHub Pages as before.
+
 ## Run it locally
 
 ```
